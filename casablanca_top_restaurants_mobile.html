@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Casablanca Top Restaurants Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body { height:100%; margin:0; padding:0; }
+  #map { width:100%; height:100%; }
+  .leaflet-popup-content { font-size: 16px; line-height: 1.4; }
+  a { color:#1565C0; text-decoration:none; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+  var map = L.map('map').setView([33.60847, -7.632785], 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+  var baseAddress = "14 Rue De Palmyre, Sidi Belyout, Casablanca, Morocco";
+  L.marker([33.60847, -7.632785]).addTo(map)
+   .bindPopup("<b>My Address</b><br"+baseAddress);
+
+  var points = [
+    {name:"Le Jasmine (Hotel Le Doge)", lat:33.5927574, lon:-7.6233045, cuisine:"Moroccan Fine Dining", src:"4.8★", addr:"9 Rue Dr Veyre, Casablanca"},
+    {name:"Le Cuistot Traditionnel", lat:33.593616, lon:-7.6198811, cuisine:"Traditional Moroccan", src:"4.5★", addr:"3 Rue Abderrahman Sahraoui, Casablanca"},
+    {name:"Dar Dada (Ancienne Medina)", lat:33.60414, lon:-7.62164, cuisine:"Moroccan", src:"4.6★", addr:"31 Rue El Arsa, Casablanca"}
+  ];
+
+  points.forEach(function(p){
+    var from = "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(baseAddress)+"&destination="+encodeURIComponent(p.addr);
+    var to = "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(p.addr)+"&destination="+encodeURIComponent(baseAddress);
+    var popup = "<b>"+p.name+"</b><br>"+p.cuisine+" ("+p.src+")<br>"+p.addr+
+                "<br><a href='"+from+"' target='_blank'>Route from my address</a><br>"+
+                "<a href='"+to+"' target='_blank'>Route to my address</a>";
+    L.marker([p.lat, p.lon]).addTo(map).bindPopup(popup);
+  });
+</script>
+</body>
+</html>
